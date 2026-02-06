@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: producer-service
+  cloud:
+    consul:
+      host: 127.0.0.1
+      port: 8500
+      discovery:
+        enabled: true
+        instance-group: ${spring.application.name}
+        instance-id: ${spring.application.name}-${spring.cloud.client.ip-address}
+        prefer-ip-address: true
+server:
+  port: 9090
